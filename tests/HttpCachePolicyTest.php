@@ -30,6 +30,9 @@ final class HttpCachePolicyTest extends TestCase
         yield 'delete' => ['DELETE'];
         yield 'options' => ['OPTIONS'];
         yield 'trace' => ['TRACE'];
+        yield 'connect' => ['CONNECT'];
+        yield 'custom' => ['M-SEARCH'];
+        yield 'numeric' => ['0'];
     }
 
     #[DataProvider('unsupportedStatuses')]

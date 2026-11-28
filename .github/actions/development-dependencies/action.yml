@@ -12,7 +12,7 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/router
-        ref: 3e74c56cf6ae7d50aad3d87aedbf298b0cc2c7f3
+        ref: f301881758eecfb848af50324064d6efc5016f99
         path: .development-dependencies/router
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -24,7 +24,7 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/http
-        ref: 72496d41bcba0e8af2df3682bbdf5280e6686066
+        ref: a1a4bf0b2885dbc6953a7569d48a8a4ca7f65532
         path: .development-dependencies/http
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

@@ -144,8 +144,8 @@ final readonly class HttpCachePolicy
 
             $method = strtoupper(trim($method));
 
-            if (!HttpMethod::isCacheable($method)) {
-                throw new InvalidArgumentException('HTTP response caching only supports cacheable GET and HEAD requests.');
+            if ($method !== HttpMethod::GET && $method !== HttpMethod::HEAD) {
+                throw new InvalidArgumentException('HTTP response cache supports only GET and HEAD requests.');
             }
 
             if (!in_array($method, $normalized, true)) {
