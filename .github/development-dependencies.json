@@ -18,7 +18,7 @@
         "http": {
             "branch": "refactor/http-primitives-v2",
             "alias": "2.0.x-dev",
-            "commit": "c928dbad52efbcfcc34560bcac6085678bc3c343"
+            "commit": "72496d41bcba0e8af2df3682bbdf5280e6686066"
         },
         "http-responder": {
             "branch": "compat/mimetype-detector-v3",
