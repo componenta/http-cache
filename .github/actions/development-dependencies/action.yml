@@ -24,7 +24,7 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/http
-        ref: 492acdea36522be0989a4c79e96e2b07cf46c2eb
+        ref: c928dbad52efbcfcc34560bcac6085678bc3c343
         path: .development-dependencies/http
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
