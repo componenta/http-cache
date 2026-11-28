@@ -6,18 +6,27 @@
             "commit": "e203077d12048936f078d37d1cf3badd661e1716"
         },
         "router": {
-            "branch": "fix/http-cache-dependency-integration-2026-11-26",
-            "alias": "3.1.x-dev",
-            "commit": "afe53a6b2d58cc235ef177eef6318e93d876350b"
+            "branch": "refactor/unified-application-build-2026-11-27",
+            "alias": "4.0.x-dev",
+            "commit": "3e74c56cf6ae7d50aad3d87aedbf298b0cc2c7f3"
         },
         "middleware-factory": {
             "branch": "refactor/middleware-factory-audit",
             "alias": "3.0.x-dev",
             "commit": "26ceaa1c615f491023842c6cb8ebc41c8f60988e"
+        },
+        "http": {
+            "branch": "refactor/http-primitives-v2",
+            "alias": "2.0.x-dev",
+            "commit": "492acdea36522be0989a4c79e96e2b07cf46c2eb"
+        },
+        "http-responder": {
+            "branch": "compat/mimetype-detector-v3",
+            "alias": "2.1.x-dev",
+            "commit": "cea7ffc0c7ed096c2085281e6f6ff475e58713f2"
         }
     },
     "releases": {
-        "componenta/http-responder": "^2.0",
         "componenta/mimetype-detector": "^2.0",
         "componenta/pipeline": "^1.1.1"
     }

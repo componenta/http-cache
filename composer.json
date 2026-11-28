@@ -6,7 +6,7 @@
     "require": {
         "componenta/config": "^4.0",
         "componenta/http": "^2.0",
-        "componenta/router": "^3.1",
+        "componenta/router": "^4.0",
         "php": "^8.5.13",
         "psr/clock": "^1.0",
         "psr/container": "^2.0",
@@ -18,11 +18,14 @@
         "psr/simple-cache": "^3.0"
     },
     "require-dev": {
+        "componenta/di": "^6.0",
+        "componenta/middleware-factory": "^3.0",
+        "componenta/pipeline": "^1.1.1",
         "nyholm/psr7": "^1.8.3",
         "phpbench/phpbench": "^1.7.1",
         "phpstan/phpstan": "^2.2.14",
         "phpstan/phpstan-phpunit": "^2.0.19",
-        "phpunit/phpunit": "^13.4"
+        "phpunit/phpunit": "^12.5 || ^13.4"
     },
     "autoload": {
         "psr-4": {

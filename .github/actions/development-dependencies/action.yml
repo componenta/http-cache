@@ -12,7 +12,7 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/router
-        ref: afe53a6b2d58cc235ef177eef6318e93d876350b
+        ref: 3e74c56cf6ae7d50aad3d87aedbf298b0cc2c7f3
         path: .development-dependencies/router
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -21,10 +21,24 @@ runs:
         ref: 26ceaa1c615f491023842c6cb8ebc41c8f60988e
         path: .development-dependencies/middleware-factory
         persist-credentials: false
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: componenta/http
+        ref: 492acdea36522be0989a4c79e96e2b07cf46c2eb
+        path: .development-dependencies/http
+        persist-credentials: false
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: componenta/http-responder
+        ref: cea7ffc0c7ed096c2085281e6f6ff475e58713f2
+        path: .development-dependencies/http-responder
+        persist-credentials: false
     - name: Restore source branch identities and prepare Composer
       shell: bash
       run: |
         git -C .development-dependencies/di switch -C main
-        git -C .development-dependencies/router switch -C fix/http-cache-dependency-integration-2026-11-26
+        git -C .development-dependencies/router switch -C refactor/unified-application-build-2026-11-27
+        git -C .development-dependencies/http switch -C refactor/http-primitives-v2
+        git -C .development-dependencies/http-responder switch -C compat/mimetype-detector-v3
         git -C .development-dependencies/middleware-factory switch -C refactor/middleware-factory-audit
         php .github/scripts/prepare-development.php
