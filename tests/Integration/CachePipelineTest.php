@@ -7,6 +7,7 @@ namespace Componenta\Http\Cache\Tests\Integration;
 use Componenta\Config\ConfigFactory;
 use Componenta\Config\ConfigKey as DependencyKey;
 use Componenta\Config\Environment;
+use Componenta\DI\Attribute\CurrentRequest;
 use Componenta\DI\CallableExecutorInterface;
 use Componenta\DI\ContainerFactory;
 use Componenta\Http\Cache\ConfigKey;
@@ -178,7 +179,7 @@ final class CachePipelineTest extends TestCase
         $routes->addRoute(RouteRecord::get(
             'catalog',
             '/catalog/[id]',
-            static function (ServerRequestInterface $request) use (&$reads, &$revisions): ResponseInterface {
+            static function (#[CurrentRequest] ServerRequestInterface $request) use (&$reads, &$revisions): ResponseInterface {
                 ++$reads;
                 $id = $request->getAttribute('id');
                 self::assertIsInt($id);
@@ -188,7 +189,7 @@ final class CachePipelineTest extends TestCase
         $routes->addRoute(RouteRecord::put(
             'catalog.update',
             '/catalog/[id]',
-            static function (ServerRequestInterface $request) use (&$revisions): ResponseInterface {
+            static function (#[CurrentRequest] ServerRequestInterface $request) use (&$revisions): ResponseInterface {
                 $id = $request->getAttribute('id');
                 self::assertIsInt($id);
                 ++$revisions[$id];
