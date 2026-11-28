@@ -482,7 +482,7 @@ final readonly class ResponseCacheMiddleware implements MiddlewareInterface
 
     private function isUnsafeMethod(string $method): bool
     {
-        return !in_array($method, ['GET', 'HEAD', 'OPTIONS', 'TRACE'], true);
+        return !HttpMethod::isSafe($method);
     }
 
     private function reportFailure(string $message, Throwable $exception, bool $error = false): void
