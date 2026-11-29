@@ -4,6 +4,7 @@
     "type": "library",
     "license": "MIT",
     "require": {
+        "componenta/clock": "dev-refactor/monotonic-standalone-clock-2026-11-29",
         "componenta/config": "^4.0",
         "componenta/http": "^2.0",
         "componenta/router": "^4.0",
@@ -71,5 +72,11 @@
             "dev-main": "2.0.x-dev",
             "dev-spec/attribute-callbacks-2026-11-26": "2.0.x-dev"
         }
-    }
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/componenta/clock.git"
+        }
+    ]
 }

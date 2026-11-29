@@ -7,7 +7,7 @@ namespace Componenta\Http\Cache\Factory;
 use Componenta\Config\Config;
 use Componenta\Http\Cache\ConfigKey;
 use Componenta\Http\Cache\Internal\ContainerService;
-use Componenta\Http\Cache\Internal\SystemClock;
+use Componenta\Clock\Clock;
 use Componenta\Http\Cache\Invalidation\CacheInvalidatorInterface;
 use Componenta\Http\Cache\Key\CacheKeyGeneratorInterface;
 use Componenta\Http\Cache\Middleware\ResponseCacheMiddleware;
@@ -47,7 +47,7 @@ final readonly class ResponseCacheMiddlewareFactory
             debugHeader: $config->bool(ConfigKey::DEBUG_HEADER, false),
             maxEntryBytes: $maxEntryBytes,
             logger: $logger,
-            clock: $container->has(ClockInterface::class) ? ContainerService::get($container, ClockInterface::class) : new SystemClock(),
+            clock: $container->has(ClockInterface::class) ? ContainerService::get($container, ClockInterface::class) : new Clock(),
         );
     }
 }

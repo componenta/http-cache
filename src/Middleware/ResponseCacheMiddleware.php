@@ -12,7 +12,7 @@ use Componenta\Http\Cache\Internal\EntrySize;
 use Componenta\Http\Cache\Internal\ResponseEligibility;
 use Componenta\Http\Cache\Internal\ResponseMetadata;
 use Componenta\Http\Cache\Internal\StoredHeaders;
-use Componenta\Http\Cache\Internal\SystemClock;
+use Componenta\Clock\Clock;
 use Componenta\Http\Cache\Invalidation\CacheInvalidatorInterface;
 use Componenta\Http\Cache\Key\CacheKeyGeneratorInterface;
 use Componenta\Http\Cache\Key\RequestTarget;
@@ -52,7 +52,7 @@ final readonly class ResponseCacheMiddleware implements MiddlewareInterface
         private bool $debugHeader = false,
         private int $maxEntryBytes = 8_388_608,
         private ?LoggerInterface $logger = null,
-        private ClockInterface $clock = new SystemClock(),
+        private ClockInterface $clock = new Clock(),
     ) {
         if ($maxEntryBytes <= 0) {
             throw new InvalidArgumentException('HTTP cache maximum entry size must be greater than zero.');

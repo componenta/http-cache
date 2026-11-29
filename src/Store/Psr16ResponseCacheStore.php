@@ -8,7 +8,7 @@ use Componenta\Http\Cache\Internal\CacheableStatus;
 use Componenta\Http\Cache\Internal\BodySnapshot;
 use Componenta\Http\Cache\Internal\EntrySize;
 use Componenta\Http\Cache\Internal\ResponseEligibility;
-use Componenta\Http\Cache\Internal\SystemClock;
+use Componenta\Clock\Clock;
 use Componenta\Http\Cache\Internal\StoredHeaders;
 use Componenta\Http\Cache\Protocol\HttpDate;
 use Componenta\Http\Cache\Protocol\ResponseAge;
@@ -26,7 +26,7 @@ final readonly class Psr16ResponseCacheStore implements ResponseCacheStoreInterf
     public function __construct(
         private CacheInterface $cache,
         private int $maxEntryBytes = self::DEFAULT_MAX_ENTRY_BYTES,
-        private ClockInterface $clock = new SystemClock(),
+        private ClockInterface $clock = new Clock(),
     ) {
         if ($maxEntryBytes <= 0) {
             throw new InvalidArgumentException('HTTP cache maximum entry size must be greater than zero.');
