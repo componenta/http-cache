@@ -8,8 +8,9 @@ The cache is conservative by design: it caches only explicitly configured GET/HE
 
 - PHP 8.5.13+
 - Componenta Config 4
-- Componenta Router 3.1+
-- Componenta HTTP 1
+- Componenta Router 4
+- Componenta HTTP 2
+- Componenta Clock 1.2+ within 1.x or Clock 2
 - PSR-7 / PSR-17 factories
 - PSR-16 cache implementation
 - Optional application-provided PSR-20 `ClockInterface` (UTC system clock by default)
@@ -156,7 +157,7 @@ The limit applies to the combined stored headers and body (inclusive, including 
 
 ### Store extension contract (2.x)
 
-`ResponseCacheStoreInterface::store(string $key, ResponseInterface $response, CacheFreshness $freshness): bool` replaces the relative integer TTL parameter from 1.x. The immutable `CacheFreshness` carries the Unix timestamp of receipt, corrected age at receipt and the absolute freshness deadline. Use `remainingAt($now)` when choosing the backend TTL and `ageAt($now)` when constructing the stored response. A delayed store must never restart the deadline or reset upstream age. Return false on expiry or an inadmissible response, including a backend write that finishes after the deadline. A late persisted payload remains unreachable after its absolute deadline; the adapter must not unconditionally delete a possibly concurrently replaced key as part of its write. The middleware checks completion time independently before publishing synthesized freshness. `delete()` must throw when removal fails. The persisted response shape is unchanged.
+`ResponseCacheStoreInterface::store(string $key, ResponseInterface $response, CacheFreshness $freshness): bool` replaces the relative integer TTL parameter from 1.x. The immutable `CacheFreshness` carries the Unix timestamp of receipt, corrected age at receipt and the absolute freshness deadline. Request and receipt time are expressed on the same whole-second scale when calculating the response delay and deadline. HTTP dates outside the native Unix timestamp range are treated as unavailable. Use `remainingAt($now)` when choosing the backend TTL and `ageAt($now)` when constructing the stored response. A delayed store must never restart the deadline or reset upstream age. Return false on expiry or an inadmissible response, including a backend write that finishes after the deadline. A late persisted payload remains unreachable after its absolute deadline; the adapter must not unconditionally delete a possibly concurrently replaced key as part of its write. The middleware checks completion time independently before publishing synthesized freshness. `delete()` must throw when removal fails. Version 2 adds `ageAtStore` and `freshUntil` to the stored response. The updated namespace starts with a cold cache.
 
 For direct store use:
 
@@ -196,7 +197,7 @@ It reports cache states such as `HIT`, `MISS`, `BYPASS` and `INVALIDATION-FAILED
 
 ## Verification
 
-The repository quality workflow tests PHP 8.5.13 and the current PHP 8.5 patch against both lowest and highest compatible dependency sets, using the actual development dependencies described in [development integration](docs/development.md). It runs strict Composer validation, dependency security audit, PHPStan at level max for `src` and `tests`, and PHPUnit tests.
+The repository quality workflow uses official PHP images for the exact 8.5.13 floor and the current PHP 8.5 patch. Both run the lowest and highest compatible dependency sets with the [development sources](docs/development.md), strict Composer validation, dependency audit, PHPStan at level max and PHPUnit. The release workflow verifies the public dependency graph in the same PHP images.
 
 Run `composer bench` after installing the development dependency graph. PHPBench measures public middleware hits, callback-policy hits, conditional 304 hits, cold misses (including eviction of the previous entry), request bypass, a 1 MiB response miss, batched tag generation reads and tag invalidation. The benchmark backend is in-memory PSR-16: these are microbenchmarks, not distributed cache or HTTP server load tests. CI runs the suite on the latest supported PHP 8.5 patch with highest dependencies; no hardware-dependent latency threshold is imposed.
 

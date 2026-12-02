@@ -1567,6 +1567,31 @@ final class ResponseCacheMiddlewareTest extends TestCase
         self::assertSame('15', $response->getHeaderLine('Age'));
     }
 
+    public function testFreshnessDeadlineDoesNotRoundPastTheOriginBudget(): void
+    {
+        $receipt = new DateTimeImmutable('@1001.100000');
+        $clock = $this->createStub(ClockInterface::class);
+        $clock->method('now')->willReturnOnConsecutiveCalls(
+            new DateTimeImmutable('@1000.900000'),
+            $receipt,
+            $receipt,
+            $receipt,
+        );
+        [$policies, $keys, $store, $invalidator] = $this->cacheMissDependencies(new HttpCachePolicy(ttl: 60));
+        $store->expects(self::never())->method('store');
+        $origin = new Response(200, [
+            'Date' => HttpDate::format(1001),
+            'Age' => '4',
+            'Cache-Control' => 'public, max-age=5',
+        ], 'catalog');
+
+        $response = $this->middleware($policies, $keys, $store, $invalidator, clock: $clock)
+            ->process(new ServerRequest('GET', 'https://example.test/items'), $this->handler($origin));
+
+        self::assertSame('catalog', (string) $response->getBody());
+        self::assertSame('4', $response->getHeaderLine('Age'));
+    }
+
     public function testCustomStoreCannotHideNoStoreWithDifferentlyCasedDuplicateField(): void
     {
         $clock = new MutableClock(new DateTimeImmutable('@1000'));

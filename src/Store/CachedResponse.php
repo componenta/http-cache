@@ -30,7 +30,7 @@ final readonly class CachedResponse
 
     public function age(int $now): int
     {
-        $residentTime = max(0, $now - $this->storedAt);
+        $residentTime = self::elapsed($this->storedAt, $now);
 
         if ($this->ageAtStore > PHP_INT_MAX - $residentTime) {
             return PHP_INT_MAX;
@@ -45,7 +45,16 @@ final readonly class CachedResponse
             return null;
         }
 
-        return max(0, $this->freshUntil - $now);
+        return self::elapsed($now, $this->freshUntil);
+    }
+
+    private static function elapsed(int $from, int $to): int
+    {
+        if ($to <= $from) {
+            return 0;
+        }
+
+        return $from < 0 && $to > PHP_INT_MAX + $from ? PHP_INT_MAX : $to - $from;
     }
 
     public function toResponse(

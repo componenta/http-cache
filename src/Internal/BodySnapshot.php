@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Componenta\Http\Cache\Internal;
 
 use Psr\Http\Message\StreamInterface;
+use Throwable;
 
 /** @internal */
 final class BodySnapshot
@@ -22,24 +23,35 @@ final class BodySnapshot
 
         $position = $body->tell();
         $contents = '';
+        $readFailure = null;
 
         try {
             $body->rewind();
             do {
-                $chunk = $body->read(8192);
+                $remaining = $maxBytes - strlen($contents);
+                $requested = $remaining < 8192 ? $remaining + 1 : 8192;
+                $chunk = $body->read($requested);
                 $eof = $body->eof();
                 if ($chunk === '' && !$eof) {
                     return null;
                 }
-                if (strlen($chunk) > $maxBytes - strlen($contents)) {
+                if (strlen($chunk) > min($remaining, $requested)) {
                     return null;
                 }
                 $contents .= $chunk;
             } while (!$eof);
 
             return $size !== null && strlen($contents) !== $size ? null : $contents;
+        } catch (Throwable $readFailure) {
+            throw $readFailure;
         } finally {
-            $body->seek($position);
+            try {
+                $body->seek($position);
+            } catch (Throwable $restoreFailure) {
+                if ($readFailure === null) {
+                    throw $restoreFailure;
+                }
+            }
         }
     }
 

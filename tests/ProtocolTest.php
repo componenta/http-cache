@@ -75,9 +75,9 @@ final class ProtocolTest extends TestCase
 
     public function testObsoleteHttpDateUsesFullFiftyYearBoundary(): void
     {
-        $now = (new \DateTimeImmutable('2026-01-01T00:00:00+00:00'))->getTimestamp();
-        $past = (new \DateTimeImmutable('1976-12-31T00:00:00+00:00'))->getTimestamp();
-        $boundary = (new \DateTimeImmutable('2076-01-01T00:00:00+00:00'))->getTimestamp();
+        $now = (new \DateTimeImmutable('1980-01-01T00:00:00+00:00'))->getTimestamp();
+        $past = (new \DateTimeImmutable('1930-12-31T00:00:00+00:00'))->getTimestamp();
+        $boundary = (new \DateTimeImmutable('2030-01-01T00:00:00+00:00'))->getTimestamp();
 
         self::assertSame($past, HttpDate::parse(gmdate('l, d-M-y H:i:s \G\M\T', $past), $now));
         self::assertSame($boundary, HttpDate::parse(gmdate('l, d-M-y H:i:s \G\M\T', $boundary), $now));
@@ -85,10 +85,30 @@ final class ProtocolTest extends TestCase
 
     public function testObsoleteHttpDateCanResolveIntoNextCentury(): void
     {
-        $now = (new \DateTimeImmutable('2090-01-01T00:00:00+00:00'))->getTimestamp();
-        $future = (new \DateTimeImmutable('2105-06-01T00:00:00+00:00'))->getTimestamp();
+        $now = (new \DateTimeImmutable('1990-01-01T00:00:00+00:00'))->getTimestamp();
+        $future = (new \DateTimeImmutable('2005-06-01T00:00:00+00:00'))->getTimestamp();
 
         self::assertSame($future, HttpDate::parse(gmdate('l, d-M-y H:i:s \G\M\T', $future), $now));
+    }
+
+    public function testHttpDateUsesTheNativeTimestampRange(): void
+    {
+        self::assertSame(2147483647, HttpDate::parse('Tue, 19 Jan 2038 03:14:07 GMT'));
+        // Both native range rejection and an unavailable date have an empty string form.
+        self::assertSame(
+            (string) filter_var('2147483648', FILTER_VALIDATE_INT),
+            (string) HttpDate::parse('Tue, 19 Jan 2038 03:14:08 GMT'),
+        );
+        self::assertSame(
+            (string) filter_var('-2147483649', FILTER_VALIDATE_INT),
+            (string) HttpDate::parse('Fri, 13 Dec 1901 20:45:51 GMT'),
+        );
+    }
+
+    public function testHttpDateValidatesTheWeekdayBeforeAdvancingALeapSecond(): void
+    {
+        self::assertSame(1483228800, HttpDate::parse('Sat, 31 Dec 2016 23:59:60 GMT'));
+        self::assertNull(HttpDate::parse('Sun, 31 Dec 2016 23:59:60 GMT'));
     }
 
     public function testHttpDateDoesNotApplyPhpTwoDigitYearConversionToFourDigitYear(): void

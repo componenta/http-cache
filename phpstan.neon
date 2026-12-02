@@ -4,6 +4,8 @@ includes:
 
 parameters:
     level: max
+    dynamicConstantNames:
+        PHP_INT_SIZE: 4|8
     paths:
         - src
         - tests

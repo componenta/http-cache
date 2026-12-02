@@ -123,20 +123,22 @@ final class HttpDate
             return null;
         }
 
-        $leapSecond = $second === 60;
-        $timestamp = gmmktime($hour, $minute, min($second, 59), $monthNumber, $day, $year);
+        $clockSecond = min($second, 59);
+        // gmmktime emits a warning for dates outside a 32-bit Unix timestamp.
+        if (PHP_INT_SIZE === 4 && ($year < 1902 || $year > 2037)) {
+            $calendar = sprintf('%04d%02d%02d%02d%02d%02d', $year, $monthNumber, $day, $hour, $minute, $clockSecond);
+            if (strcmp($calendar, gmdate('YmdHis', PHP_INT_MIN)) < 0
+                || strcmp($calendar, gmdate('YmdHis', PHP_INT_MAX)) > 0) {
+                return null;
+            }
+        }
 
-        if ($timestamp === false) {
+        $timestamp = gmmktime($hour, $minute, $clockSecond, $monthNumber, $day, $year);
+        if ($timestamp === false || ($second === 60 && $timestamp === PHP_INT_MAX)
+            || strcasecmp($weekday, gmdate($longWeekday ? 'l' : 'D', $timestamp)) !== 0) {
             return null;
         }
-
-        if ($leapSecond) {
-            ++$timestamp;
-        }
-
-        $expectedWeekday = gmdate($longWeekday ? 'l' : 'D', $timestamp - ($leapSecond ? 1 : 0));
-
-        return strcasecmp($weekday, $expectedWeekday) === 0 ? $timestamp : null;
+        return $timestamp + ($second === 60 ? 1 : 0);
     }
 
     private function __construct() {}

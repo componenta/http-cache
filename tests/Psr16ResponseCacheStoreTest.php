@@ -6,12 +6,15 @@ namespace Componenta\Http\Cache\Tests;
 
 use Componenta\Http\Cache\Protocol\HttpDate;
 use Componenta\Http\Cache\Store\CacheFreshness;
+use Componenta\Http\Cache\Store\CachedResponse;
 use Componenta\Http\Cache\Store\Psr16ResponseCacheStore;
 use Componenta\Http\Cache\Tests\Fixture\InMemoryCache;
 use Componenta\Http\Cache\Tests\Fixture\MutableClock;
 use DateTimeImmutable;
 use Nyholm\Psr7\Response;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\StreamInterface;
+use RuntimeException;
 
 final class Psr16ResponseCacheStoreTest extends TestCase
 {
@@ -120,6 +123,49 @@ final class Psr16ResponseCacheStoreTest extends TestCase
 
         self::assertFalse($store->store('key', (new Response(200))->withBody($body), CacheFreshness::fromTtl(time(), 60)));
         self::assertSame([], $cache->values);
+    }
+
+    public function testUnknownSizeSnapshotReadsOnlyTheRemainingBudgetPlusOne(): void
+    {
+        $cache = new InMemoryCache();
+        $clock = new MutableClock(new DateTimeImmutable('@1000'));
+        $store = new Psr16ResponseCacheStore($cache, maxEntryBytes: 41, clock: $clock);
+        $body = $this->createMock(StreamInterface::class);
+        $body->method('isReadable')->willReturn(true);
+        $body->method('isSeekable')->willReturn(true);
+        $body->method('getSize')->willReturn(null);
+        $body->method('tell')->willReturn(2);
+        $body->method('eof')->willReturn(true);
+        $body->expects(self::once())->method('read')->with(5)->willReturn('abcde');
+        $body->expects(self::once())->method('seek')->with(2);
+
+        self::assertFalse($store->store('key', (new Response(200))->withBody($body), CacheFreshness::fromTtl(1000, 60)));
+        self::assertSame([], $cache->values);
+    }
+
+    public function testSnapshotRestoreDoesNotReplaceTheReadFailure(): void
+    {
+        $cache = new InMemoryCache();
+        $clock = new MutableClock(new DateTimeImmutable('@1000'));
+        $store = new Psr16ResponseCacheStore($cache, clock: $clock);
+        $body = $this->createMock(StreamInterface::class);
+        $failure = new RuntimeException('Could not read the response body.');
+        $body->method('isReadable')->willReturn(true);
+        $body->method('isSeekable')->willReturn(true);
+        $body->method('getSize')->willReturn(null);
+        $body->method('tell')->willReturn(2);
+        $body->expects(self::once())->method('read')->willThrowException($failure);
+        $body->expects(self::once())->method('seek')->with(2)
+            ->willThrowException(new RuntimeException('Could not restore the response position.'));
+        $body->expects(self::never())->method('close');
+
+        try {
+            $store->store('key', (new Response(200))->withBody($body), CacheFreshness::fromTtl(1000, 60));
+            self::fail('A failed snapshot was accepted.');
+        } catch (RuntimeException $exception) {
+            self::assertSame($failure, $exception);
+            self::assertSame([], $cache->values);
+        }
     }
 
     public function testRejectsUnsupportedProtocolStatuses(): void
@@ -567,7 +613,7 @@ final class Psr16ResponseCacheStoreTest extends TestCase
 
     public function testCachedAgeSaturatesInsteadOfOverflowing(): void
     {
-        $cached = new \Componenta\Http\Cache\Store\CachedResponse(
+        $cached = new CachedResponse(
             status: 200,
             headers: [],
             body: 'body',
@@ -577,6 +623,15 @@ final class Psr16ResponseCacheStoreTest extends TestCase
         );
 
         self::assertSame(PHP_INT_MAX, $cached->age(time()));
+    }
+
+    public function testCachedFreshnessSaturatesInsteadOfOverflowing(): void
+    {
+        $cached = new CachedResponse(200, [], 'body', 0, freshUntil: PHP_INT_MAX);
+
+        self::assertSame(PHP_INT_MAX, $cached->remainingFreshness(PHP_INT_MIN));
+        self::assertSame(1, $cached->remainingFreshness(PHP_INT_MAX - 1));
+        self::assertSame(0, $cached->remainingFreshness(PHP_INT_MAX));
     }
 
     public function testBackwardClockJumpDuringSnapshotCannotExtendRemainingTtl(): void

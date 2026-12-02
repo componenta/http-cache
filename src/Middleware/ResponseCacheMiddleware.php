@@ -152,14 +152,15 @@ final readonly class ResponseCacheMiddleware implements MiddlewareInterface
                 $response = $response->withHeader(Header::DATE, HttpDate::format((int) $responseTime));
             }
 
-            $initialAge = ResponseAge::correctedInitialAge($response, $requestTime, $responseTime);
+            // Use the same whole-second endpoints for response delay and expiry.
+            $receipt = (int) $responseTime;
+            $initialAge = ResponseAge::correctedInitialAge($response, (int) $requestTime, $receipt);
             $ttl = ResponseEligibility::ttl($response, $policy, $initialAge, $responseTime, $this->maxEntryBytes);
 
             if ($ttl === null) {
                 return $this->withDebugHeader(ResponseMetadata::protectPolicy($response, $policy), 'BYPASS');
             }
 
-            $receipt = (int) $responseTime;
             $freshness = CacheFreshness::fromTtl($receipt, $ttl, $initialAge);
             $snapshot = null;
             $bodySize = $response->getBody()->getSize();
