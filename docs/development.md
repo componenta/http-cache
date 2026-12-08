@@ -2,9 +2,23 @@
 
 HTTP Cache 2.x requires PHP 8.5.13+, Componenta Config 4, HTTP 2, Router 4 and Clock 1.2+ within 1.x or Clock 2. The PHP floor includes the native trait callable scope and visibility fix in PHP 8.5.13.
 
-## Current integration graph
+## Stable integration
 
-CI resolves each pinned source using the branch alias declared by that package. The remaining graph uses compatible stable packages, including Config 4, MIME Type Detector 2 and Pipeline 1.1.1+ within 1.x.
+From a fresh checkout with PHP 8.5.13+ and Composer 2:
+
+```bash
+composer validate --strict
+composer update --no-interaction --prefer-dist
+composer audit
+composer check
+composer bench
+```
+
+For the lowest supported dependency graph, add `--prefer-lowest --prefer-stable` to `composer update`.
+
+## Source revisions used before release
+
+The original integration run pinned these development revisions by their declared branch aliases.
 
 | Package | Source branch | Declared version line | Revision |
 |---|---|---|---|
@@ -14,11 +28,9 @@ CI resolves each pinned source using the branch alias declared by that package. 
 | `componenta/http` | `refactor/http-primitives-v2` | `2.0.x-dev` | [`a1a4bf0b2885`](https://github.com/componenta/http/commit/a1a4bf0b2885dbc6953a7569d48a8a4ca7f65532) |
 | `componenta/responder` | `compat/mimetype-detector-v3` | `2.1.x-dev` | [`cea7ffc0c7ed`](https://github.com/componenta/http-responder/commit/cea7ffc0c7ed096c2085281e6f6ff475e58713f2) |
 
-Publication requires the compatible stable HTTP, Router, Middleware Factory and DI releases, including their transitive dependencies. Pipeline 1.1.1 is already released.
-
 The preparation script validates source revisions, names and declared branch aliases and creates `.composer-development.json`. Its source and release constraints are listed in the [dependency inventory](../.github/development-dependencies.json).
 
-## Reproduce the integration
+## Reproduce the source integration
 
 From a fresh package checkout with PHP 8.5.13+ and Composer 2:
 
@@ -42,6 +54,6 @@ composer check
 COMPOSER=.composer-development.json composer audit
 ```
 
-Quality uses the exact official PHP 8.5.13 image by digest and the current PHP 8.5 image with lowest and highest dependencies. Release verification uses the tracked public manifest and requires the compatible stable dependency graph.
+Quality uses the exact official PHP 8.5.13 image by digest and the current PHP 8.5 image with lowest and highest stable dependencies. Release verification uses the same public manifest.
 
 The callback specification and its native tests remain mandatory. PHP 8.5 introduced constant-expression callback syntax; [PHP 8.5.13](https://www.php.net/ChangeLog-8.php#8.5.13) fixes the trait callable scope and visibility behavior. Native closure persistence is not part of this feature.

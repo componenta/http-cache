@@ -15,7 +15,7 @@ The cache is conservative by design: it caches only explicitly configured GET/HE
 - PSR-16 cache implementation
 - Optional application-provided PSR-20 `ClockInterface` (UTC system clock by default)
 
-For the development branch and its unreleased dependency revisions, see [development integration](docs/development.md).
+For CI commands and the source revisions used before release, see [development integration](docs/development.md).
 
 ## Middleware order
 
