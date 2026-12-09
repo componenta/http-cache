@@ -38,13 +38,13 @@ From a fresh package checkout with PHP 8.5.13+ and Composer 2:
 mkdir -p .development-dependencies
 git clone --branch main https://github.com/componenta/di.git .development-dependencies/di
 git -C .development-dependencies/di switch -C main e203077d12048936f078d37d1cf3badd661e1716
-git clone --branch refactor/unified-application-build-2026-11-27 https://github.com/componenta/router.git .development-dependencies/router
+git clone --no-checkout https://github.com/componenta/router.git .development-dependencies/router
 git -C .development-dependencies/router switch -C refactor/unified-application-build-2026-11-27 f301881758eecfb848af50324064d6efc5016f99
 git clone --branch refactor/middleware-factory-audit https://github.com/componenta/middleware-factory.git .development-dependencies/middleware-factory
 git -C .development-dependencies/middleware-factory switch -C refactor/middleware-factory-audit 26ceaa1c615f491023842c6cb8ebc41c8f60988e
-git clone --branch refactor/http-primitives-v2 https://github.com/componenta/http.git .development-dependencies/http
+git clone --no-checkout https://github.com/componenta/http.git .development-dependencies/http
 git -C .development-dependencies/http switch -C refactor/http-primitives-v2 a1a4bf0b2885dbc6953a7569d48a8a4ca7f65532
-git clone --branch compat/mimetype-detector-v3 https://github.com/componenta/http-responder.git .development-dependencies/http-responder
+git clone --no-checkout https://github.com/componenta/http-responder.git .development-dependencies/http-responder
 git -C .development-dependencies/http-responder switch -C compat/mimetype-detector-v3 cea7ffc0c7ed096c2085281e6f6ff475e58713f2
 php .github/scripts/prepare-development.php
 composer validate --strict
