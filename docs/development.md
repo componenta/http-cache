@@ -40,7 +40,7 @@ git clone --branch main https://github.com/componenta/di.git .development-depend
 git -C .development-dependencies/di switch -C main e203077d12048936f078d37d1cf3badd661e1716
 git clone --no-checkout https://github.com/componenta/router.git .development-dependencies/router
 git -C .development-dependencies/router switch -C refactor/unified-application-build-2026-11-27 f301881758eecfb848af50324064d6efc5016f99
-git clone --branch refactor/middleware-factory-audit https://github.com/componenta/middleware-factory.git .development-dependencies/middleware-factory
+git clone --no-checkout https://github.com/componenta/middleware-factory.git .development-dependencies/middleware-factory
 git -C .development-dependencies/middleware-factory switch -C refactor/middleware-factory-audit 26ceaa1c615f491023842c6cb8ebc41c8f60988e
 git clone --no-checkout https://github.com/componenta/http.git .development-dependencies/http
 git -C .development-dependencies/http switch -C refactor/http-primitives-v2 a1a4bf0b2885dbc6953a7569d48a8a4ca7f65532
