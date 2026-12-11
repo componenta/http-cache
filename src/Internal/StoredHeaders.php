@@ -7,6 +7,7 @@ namespace Componenta\Http\Cache\Internal;
 use Componenta\Http\Cache\Protocol\HeaderList;
 use Componenta\Http\Cache\Protocol\HttpDate;
 use Componenta\Http\Header;
+use Componenta\Http\HttpToken;
 use Psr\Http\Message\ResponseInterface;
 
 /** @internal */
@@ -25,7 +26,7 @@ final class StoredHeaders
         foreach ($headers as $name => $values) {
             if (
                 !is_string($name)
-                || preg_match("@^[!#$%&'*+.^_\\x60|~0-9A-Za-z-]+$@D", $name) !== 1
+                || !HttpToken::isValid($name)
                 || !is_array($values)
                 || array_is_list($values) === false
             ) {

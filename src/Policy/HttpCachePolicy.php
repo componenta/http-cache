@@ -6,6 +6,7 @@ namespace Componenta\Http\Cache\Policy;
 
 use Componenta\Http\Cache\Internal\CacheableStatus;
 use Componenta\Http\HttpMethod;
+use Componenta\Http\HttpToken;
 use InvalidArgumentException;
 
 final readonly class HttpCachePolicy
@@ -200,7 +201,7 @@ final readonly class HttpCachePolicy
                 throw new InvalidArgumentException('HTTP cache policy cannot declare Vary "*".');
             }
 
-            if (preg_match("@^[!#$%&'*+.^_\x60|~0-9A-Za-z-]+$@D", $header) !== 1) {
+            if (!HttpToken::isValid($header)) {
                 throw new InvalidArgumentException('HTTP cache policy vary headers must be valid HTTP field names.');
             }
 

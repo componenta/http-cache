@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Componenta\Http\Cache\Protocol;
 
+use Componenta\Http\HttpToken;
+
 final readonly class CacheControl
 {
     /** @var array<string, list<?string>> */
@@ -21,14 +23,14 @@ final readonly class CacheControl
             $segments = explode('=', $part, 2);
             $name = strtolower(trim($segments[0]));
 
-            if (!self::isToken($name)) {
+            if (!HttpToken::isValid($name)) {
                 $valid = false;
                 continue;
             }
 
             $argument = isset($segments[1]) ? trim($segments[1]) : null;
             if ($argument !== null && (
-                (!self::isToken($argument) && !self::isQuotedString($argument))
+                (!HttpToken::isValid($argument) && !self::isQuotedString($argument))
                 || in_array($name, [
                     'public', 'no-store', 'no-transform', 'only-if-cached',
                     'must-revalidate', 'proxy-revalidate', 'must-understand',
@@ -53,11 +55,6 @@ final readonly class CacheControl
     public function isValid(): bool
     {
         return $this->valid;
-    }
-
-    private static function isToken(string $value): bool
-    {
-        return preg_match("@^[!#$%&'*+.^_\x60|~0-9A-Za-z-]+$@D", $value) === 1;
     }
 
     private static function isQuotedString(string $value): bool
