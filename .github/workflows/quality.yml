@@ -44,7 +44,7 @@ jobs:
         with:
           persist-credentials: false
       - run: composer validate --strict
-      -  name: Pin componenta/http for shared HTTP tokens
+      - name: Pin componenta/http for shared HTTP tokens
         if: github.ref == 'refs/heads/refactor/shared-http-tokens'
         shell: bash
         run: |
@@ -88,7 +88,7 @@ jobs:
                   }
               }
           '
-      -  name: Verify the installed HTTP token source
+      - name: Verify the installed HTTP token source
         if: github.ref == 'refs/heads/refactor/shared-http-tokens'
         shell: bash
         run: |
