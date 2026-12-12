@@ -25,9 +25,9 @@ final readonly class Psr16ResponseCacheStoreFactory
         }
 
         return new Psr16ResponseCacheStore(
-            cache: $container->get(CacheInterface::class),
+            cache: $container->service(CacheInterface::class),
             maxEntryBytes: $maxEntryBytes,
-            clock: $container->has(ClockInterface::class) ? $container->get(ClockInterface::class) : new Clock(),
+            clock: $container->findService(ClockInterface::class) ?? new Clock(),
         );
     }
 }

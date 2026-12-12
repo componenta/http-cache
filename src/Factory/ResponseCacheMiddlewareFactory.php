@@ -32,16 +32,16 @@ final readonly class ResponseCacheMiddlewareFactory
         }
 
         return new ResponseCacheMiddleware(
-            policies: $container->get(CachePolicyProviderInterface::class),
-            keys: $container->get(CacheKeyGeneratorInterface::class),
-            store: $container->get(ResponseCacheStoreInterface::class),
-            invalidator: $container->get(CacheInvalidatorInterface::class),
-            responseFactory: $container->get(ResponseFactoryInterface::class),
-            streamFactory: $container->get(StreamFactoryInterface::class),
+            policies: $container->service(CachePolicyProviderInterface::class),
+            keys: $container->service(CacheKeyGeneratorInterface::class),
+            store: $container->service(ResponseCacheStoreInterface::class),
+            invalidator: $container->service(CacheInvalidatorInterface::class),
+            responseFactory: $container->service(ResponseFactoryInterface::class),
+            streamFactory: $container->service(StreamFactoryInterface::class),
             debugHeader: $config->bool(ConfigKey::DEBUG_HEADER, false),
             maxEntryBytes: $maxEntryBytes,
-            logger: $container->find(LoggerInterface::class),
-            clock: $container->has(ClockInterface::class) ? $container->get(ClockInterface::class) : new Clock(),
+            logger: $container->findService(LoggerInterface::class),
+            clock: $container->findService(ClockInterface::class) ?? new Clock(),
         );
     }
 }

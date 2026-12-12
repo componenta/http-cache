@@ -23,7 +23,7 @@ final readonly class Psr16TagVersionStoreFactory
         }
 
         return new Psr16TagVersionStore(
-            cache: $container->get(CacheInterface::class),
+            cache: $container->service(CacheInterface::class),
             prefix: $prefix . ':tag',
             generationTtl: $ttl,
         );

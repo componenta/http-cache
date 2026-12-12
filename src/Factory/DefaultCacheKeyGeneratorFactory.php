@@ -14,7 +14,7 @@ final readonly class DefaultCacheKeyGeneratorFactory
     public function __invoke(ContainerValue $container): DefaultCacheKeyGenerator
     {
         return new DefaultCacheKeyGenerator(
-            tags: $container->get(TagVersionStoreInterface::class),
+            tags: $container->service(TagVersionStoreInterface::class),
             prefix: $container->config->string(ConfigKey::KEY_PREFIX, 'http-cache'),
         );
     }

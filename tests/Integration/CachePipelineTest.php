@@ -9,12 +9,14 @@ use Componenta\Config\ConfigFactory;
 use Componenta\Config\ContainerValue;
 use Componenta\Config\ConfigKey as DependencyKey;
 use Componenta\Config\Environment;
+use Componenta\Config\Exception\InvalidContainerValueException;
 use Componenta\DI\Attribute\CurrentRequest;
 use Componenta\DI\CallableExecutorInterface;
 use Componenta\DI\ContainerFactory;
 use Componenta\Http\Cache\ConfigKey;
 use Componenta\Http\Cache\ConfigProvider;
 use Componenta\Http\Cache\Factory\ConfigCachePolicyProviderFactory;
+use Componenta\Http\Cache\Factory\Psr16TagVersionStoreFactory;
 use Componenta\Http\Cache\Invalidation\CacheInvalidatorInterface;
 use Componenta\Http\Cache\Invalidation\Psr16TagVersionStore;
 use Componenta\Http\Cache\Invalidation\TagVersionStoreInterface;
@@ -56,6 +58,17 @@ final class CachePipelineTest extends TestCase
         $policies = (new ConfigCachePolicyProviderFactory())(new ContainerValue($services, $config));
 
         self::assertSame(41, $policies->policyFor(CacheRequest::forHandler('catalog.handler'))?->ttl);
+    }
+
+    public function testTagStoreRejectsAnIncompatibleBackendAtServiceResolution(): void
+    {
+        $services = $this->createStub(\Psr\Container\ContainerInterface::class);
+        $services->method('get')->willReturn(new \stdClass());
+        $container = new ContainerValue($services, new Config([], new Environment([])));
+
+        $this->expectException(InvalidContainerValueException::class);
+        $this->expectExceptionMessage(CacheInterface::class);
+        (new Psr16TagVersionStoreFactory())($container);
     }
 
     public function testCacheHitNeverBypassesOuterAuthorizationAfterRevocation(): void

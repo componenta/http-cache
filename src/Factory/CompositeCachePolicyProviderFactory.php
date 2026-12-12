@@ -14,8 +14,8 @@ final readonly class CompositeCachePolicyProviderFactory
     public function __invoke(ContainerValue $container): CompositeCachePolicyProvider
     {
         return new CompositeCachePolicyProvider([
-            $container->get(ConfigCachePolicyProvider::class),
-            $container->get(AttributeCachePolicyProvider::class),
+            $container->service(ConfigCachePolicyProvider::class),
+            $container->service(AttributeCachePolicyProvider::class),
         ]);
     }
 }
