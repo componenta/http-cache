@@ -44,6 +44,9 @@ jobs:
         with:
           persist-credentials: false
       - run: composer validate --strict
+      - uses: componenta/skeleton/.github/actions/source-packages@2a2a36d876f9ab1857c748f225901165f48e9fde
+        with:
+          packages: config http
       - name: Pin componenta/http for shared HTTP tokens
         if: github.ref == 'refs/heads/refactor/shared-http-tokens'
         shell: bash
