@@ -6,8 +6,10 @@ The cache is conservative by design: it caches only explicitly configured GET/HE
 
 ## Requirements
 
+Cache factories take `Componenta\Config\ContainerValue`. Policy settings, key prefixes and size limits come from its configuration snapshot. A separate `Config` service registration is unnecessary.
+
 - PHP 8.5.13+
-- Componenta Config 4
+- `componenta/config ^4.1`
 - Componenta Router 4
 - Componenta HTTP 2
 - Componenta Clock 1.2+ within 1.x or Clock 2

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Componenta\Http\Cache\Tests\Integration;
 
+use Componenta\Config\Config;
 use Componenta\Config\ConfigFactory;
+use Componenta\Config\ContainerValue;
 use Componenta\Config\ConfigKey as DependencyKey;
 use Componenta\Config\Environment;
 use Componenta\DI\Attribute\CurrentRequest;
@@ -12,6 +14,7 @@ use Componenta\DI\CallableExecutorInterface;
 use Componenta\DI\ContainerFactory;
 use Componenta\Http\Cache\ConfigKey;
 use Componenta\Http\Cache\ConfigProvider;
+use Componenta\Http\Cache\Factory\ConfigCachePolicyProviderFactory;
 use Componenta\Http\Cache\Invalidation\CacheInvalidatorInterface;
 use Componenta\Http\Cache\Invalidation\Psr16TagVersionStore;
 use Componenta\Http\Cache\Invalidation\TagVersionStoreInterface;
@@ -46,6 +49,15 @@ use Psr\SimpleCache\CacheInterface;
 
 final class CachePipelineTest extends TestCase
 {
+    public function testFactoryReadsItsConfigurationSnapshotWithoutAContainerConfigService(): void
+    {
+        $services = $this->createStub(\Psr\Container\ContainerInterface::class);
+        $config = new Config([ConfigKey::POLICIES => ['catalog' => ['ttl' => 41]]], new Environment([]));
+        $policies = (new ConfigCachePolicyProviderFactory())(new ContainerValue($services, $config));
+
+        self::assertSame(41, $policies->policyFor(CacheRequest::forHandler('catalog.handler'))?->ttl);
+    }
+
     public function testCacheHitNeverBypassesOuterAuthorizationAfterRevocation(): void
     {
         $container = $this->container(private: true);

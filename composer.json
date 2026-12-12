@@ -5,7 +5,7 @@
     "license": "MIT",
     "require": {
         "componenta/clock": "^1.2 || ^2.0",
-        "componenta/config": "^4.0",
+        "componenta/config": "^4.1",
         "componenta/http": "^2.1",
         "componenta/router": "^4.0",
         "php": "^8.5.13",
