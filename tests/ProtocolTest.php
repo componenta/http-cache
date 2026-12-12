@@ -10,6 +10,7 @@ use Componenta\Http\Cache\Protocol\HeaderList;
 use Componenta\Http\Cache\Protocol\HttpDate;
 use Componenta\Http\Cache\Protocol\ResponseAge;
 use Nyholm\Psr7\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class ProtocolTest extends TestCase
@@ -61,6 +62,50 @@ final class ProtocolTest extends TestCase
         $cacheControl = CacheControl::fromValues(['max-age=999999999999999999999999']);
 
         self::assertSame(PHP_INT_MAX, $cacheControl->integer('max-age'));
+    }
+
+    #[DataProvider('deltaSeconds')]
+    public function testAgeAndCacheControlParseDeltaSeconds(string $value, int $age, int|false $maxAge): void
+    {
+        $response = new Response(200, ['Age' => $value]);
+        $cacheControl = CacheControl::fromValues(['max-age=' . $value]);
+
+        self::assertSame($age, ResponseAge::atReceipt($response, 102.0));
+        self::assertSame($maxAge, $cacheControl->integer('max-age'));
+    }
+
+    /** @return iterable<string, array{string, int, int|false}> */
+    public static function deltaSeconds(): iterable
+    {
+        $overflow = PHP_INT_SIZE === 8 ? '9223372036854775808' : '2147483648';
+
+        yield 'zero' => ['0', 0, 0];
+        yield 'only zeroes' => ['0000', 0, 0];
+        yield 'padding and whitespace' => [" \t000000000000000000000042\t ", 42, 42];
+        yield 'quoted number' => ['"0042"', 0, 42];
+        yield 'quoted zero' => ['"0"', 0, 0];
+        yield 'whitespace inside quotes' => ['" 42 "', 0, false];
+        yield 'empty' => ['', 0, false];
+        yield 'sign' => ['+42', 0, false];
+        yield 'fraction' => ['4.2', 0, false];
+        yield 'internal whitespace' => ['4 2', 0, false];
+        yield 'maximum' => [(string) PHP_INT_MAX, PHP_INT_MAX, PHP_INT_MAX];
+        yield 'one above maximum' => [$overflow, PHP_INT_MAX, PHP_INT_MAX];
+        yield 'more digits' => [$overflow . '0', PHP_INT_MAX, PHP_INT_MAX];
+    }
+
+    public function testInvalidFirstAgeDoesNotFallBackToAnotherValue(): void
+    {
+        $response = new Response(200, ['Age' => ['invalid', '42']]);
+
+        self::assertSame(0, ResponseAge::atReceipt($response, 102.0));
+    }
+
+    public function testCacheControlDistinguishesMissingBareAndDuplicateNumericDirectives(): void
+    {
+        self::assertNull(CacheControl::fromValues(['public'])->integer('max-age'));
+        self::assertFalse(CacheControl::fromValues(['max-age'])->integer('max-age'));
+        self::assertFalse(CacheControl::fromValues(['max-age=0', 'MAX-AGE=0'])->integer('max-age'));
     }
 
     public function testHttpDateAcceptsAllThreeRfcFormats(): void

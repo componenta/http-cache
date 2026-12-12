@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Componenta\Http\Cache\Protocol;
 
+use Componenta\Http\Cache\Internal\DeltaSeconds;
 use Componenta\Http\HttpToken;
 
 final readonly class CacheControl
@@ -81,28 +82,10 @@ final readonly class CacheControl
 
         $value = $values[0];
 
-        if (preg_match('/^"([0-9]+)"$/D', $value, $matches) === 1) {
-            $value = $matches[1];
+        if (str_starts_with($value, '"') && str_ends_with($value, '"')) {
+            $value = substr($value, 1, -1);
         }
 
-        if ($value === '' || preg_match('/^[0-9]+$/D', $value) !== 1) {
-            return false;
-        }
-
-        $normalized = ltrim($value, '0');
-
-        if ($normalized === '') {
-            return 0;
-        }
-
-        $max = (string) PHP_INT_MAX;
-
-        if (strlen($normalized) > strlen($max)
-            || (strlen($normalized) === strlen($max) && strcmp($normalized, $max) > 0)
-        ) {
-            return PHP_INT_MAX;
-        }
-
-        return (int) $normalized;
+        return DeltaSeconds::parse($value) ?? false;
     }
 }
