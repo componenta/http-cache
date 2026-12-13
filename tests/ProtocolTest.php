@@ -23,6 +23,25 @@ final class ProtocolTest extends TestCase
         );
     }
 
+    public function testHeaderListPreservesOrderAndEscapesWhileSkippingEmptyParts(): void
+    {
+        self::assertSame(
+            ['first', '0', 'ext="a\\",b"', 'path="c\\\\"', 'first'],
+            HeaderList::split([
+                " , first,,\t0, ,",
+                'ext="a\\",b", path="c\\\\", first,',
+            ]),
+        );
+    }
+
+    public function testHeaderListResetsQuoteAndEscapeStateBetweenLines(): void
+    {
+        self::assertSame(
+            ['ext="a,b\\', '"c,d"', 'last'],
+            HeaderList::split(['ext="a,b\\', ', "c,d", last']),
+        );
+    }
+
     public function testCacheControlRecognizesValidQuotedExtensionsAndMalformedSyntax(): void
     {
         self::assertTrue(CacheControl::fromValues(['max-age=60, extension="a,b"'])->isValid());

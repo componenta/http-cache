@@ -15,42 +15,37 @@ final class HeaderList
         $parts = [];
 
         foreach ($values as $value) {
-            $current = '';
-            $quoted = false;
-            $escaped = false;
             $length = strlen($value);
+            $start = 0;
 
-            for ($index = 0; $index < $length; $index++) {
-                $character = $value[$index];
-
-                if ($escaped) {
-                    $current .= $character;
-                    $escaped = false;
-                    continue;
+            if (!str_contains($value, '"')) {
+                while (($comma = strpos($value, ',', $start)) !== false) {
+                    if ($comma !== $start) {
+                        self::append($parts, substr($value, $start, $comma - $start));
+                    }
+                    $start = $comma + 1;
                 }
+            } else {
+                $quoted = false;
+                $escaped = false;
 
-                if ($quoted && $character === '\\') {
-                    $current .= $character;
-                    $escaped = true;
-                    continue;
+                for ($index = 0; $index < $length; $index++) {
+                    $character = $value[$index];
+
+                    if ($escaped) {
+                        $escaped = false;
+                    } elseif ($quoted && $character === '\\') {
+                        $escaped = true;
+                    } elseif ($character === '"') {
+                        $quoted = !$quoted;
+                    } elseif ($character === ',' && !$quoted) {
+                        self::append($parts, substr($value, $start, $index - $start));
+                        $start = $index + 1;
+                    }
                 }
-
-                if ($character === '"') {
-                    $quoted = !$quoted;
-                    $current .= $character;
-                    continue;
-                }
-
-                if ($character === ',' && !$quoted) {
-                    self::append($parts, $current);
-                    $current = '';
-                    continue;
-                }
-
-                $current .= $character;
             }
 
-            self::append($parts, $current);
+            self::append($parts, $start === 0 ? $value : substr($value, $start));
         }
 
         return $parts;
