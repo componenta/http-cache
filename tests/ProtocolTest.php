@@ -223,8 +223,15 @@ final class ProtocolTest extends TestCase
         self::assertTrue(EntityTag::ifNoneMatch(['W/"abc"'], '"abc"'));
     }
 
+    public function testIfNoneMatchDistinguishesAnEmptyTagFromABlankField(): void
+    {
+        self::assertTrue(EntityTag::ifNoneMatch([" \tW/\"\"\t "], '""'));
+        self::assertFalse(EntityTag::ifNoneMatch([" \t "], '""'));
+    }
+
     public function testIfNoneMatchParserSupportsCommaInsideOpaqueTag(): void
     {
+        self::assertTrue(EntityTag::ifNoneMatch(['"a,b"'], 'W/"a,b"'));
         self::assertTrue(EntityTag::ifNoneMatch(['"a,b", "other"'], 'W/"a,b"'));
     }
 
@@ -254,6 +261,8 @@ final class ProtocolTest extends TestCase
 
     public function testIfNoneMatchRejectsMalformedTagList(): void
     {
+        self::assertFalse(EntityTag::ifNoneMatch(['"abc" "other"'], 'W/"abc"'));
+        self::assertFalse(EntityTag::ifNoneMatch(['"abc"', 'malformed'], 'W/"abc"'));
         self::assertFalse(EntityTag::ifNoneMatch(['"abc", malformed'], 'W/"abc"'));
     }
 

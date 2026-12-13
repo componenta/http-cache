@@ -65,6 +65,12 @@ final class EntityTag
         $start = 0;
         $quoted = false;
         $value = implode(',', $values);
+
+        if (!str_contains($value, ',')) {
+            $part = trim($value);
+            return $part === '' ? [] : [$part];
+        }
+
         $length = strlen($value);
 
         for ($i = 0; $i < $length; ++$i) {
