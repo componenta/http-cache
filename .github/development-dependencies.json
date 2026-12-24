@@ -3,27 +3,27 @@
         "di": {
             "branch": "dev",
             "alias": "6.1.x-dev",
-            "commit": "cd5ce90245d2a203f580d0e1f1d799101a3c4d00"
+            "commit": "da6af5dd43e4b076eb7174bbd77e238707daf769"
         },
         "router": {
             "branch": "dev",
             "alias": "4.1.x-dev",
-            "commit": "4ec0ff1ee4d086a36578e35f39500d4e1447c87d"
+            "commit": "80fb8b022e8076b9c03a0c3032d0d86efde52f3a"
         },
         "middleware-factory": {
             "branch": "dev",
             "alias": "3.1.x-dev",
-            "commit": "92d5741731159cc7eea9e063050a6ff5e22c7edc"
+            "commit": "182ec15a2d11a0726e3ce431ca6346fb0c6a6bd5"
         },
         "http": {
             "branch": "dev",
             "alias": "2.2.x-dev",
-            "commit": "d4706875396bdea2462aa4efa1a458c0ec1a3f89"
+            "commit": "a3162408d538bc85b291f15946016a1c1c78cfb1"
         },
         "http-responder": {
             "branch": "dev",
             "alias": "3.1.x-dev",
-            "commit": "a71da4997cf96dbf3adf95ec9aad4e4cc3332c49"
+            "commit": "c60a593dcb3b4923fd3aeb5656902cf772d0306f"
         }
     },
     "releases": {

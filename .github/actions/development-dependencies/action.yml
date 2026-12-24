@@ -6,31 +6,31 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/di
-        ref: cd5ce90245d2a203f580d0e1f1d799101a3c4d00
+        ref: da6af5dd43e4b076eb7174bbd77e238707daf769
         path: .development-dependencies/di
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/router
-        ref: 4ec0ff1ee4d086a36578e35f39500d4e1447c87d
+        ref: 80fb8b022e8076b9c03a0c3032d0d86efde52f3a
         path: .development-dependencies/router
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/middleware-factory
-        ref: 92d5741731159cc7eea9e063050a6ff5e22c7edc
+        ref: 182ec15a2d11a0726e3ce431ca6346fb0c6a6bd5
         path: .development-dependencies/middleware-factory
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/http
-        ref: d4706875396bdea2462aa4efa1a458c0ec1a3f89
+        ref: a3162408d538bc85b291f15946016a1c1c78cfb1
         path: .development-dependencies/http
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/http-responder
-        ref: a71da4997cf96dbf3adf95ec9aad4e4cc3332c49
+        ref: c60a593dcb3b4923fd3aeb5656902cf772d0306f
         path: .development-dependencies/http-responder
         persist-credentials: false
     - name: Restore source branch identities and prepare Composer
