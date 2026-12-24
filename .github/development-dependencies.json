@@ -1,33 +1,33 @@
 {
     "sources": {
         "di": {
-            "branch": "main",
-            "alias": "6.0.x-dev",
-            "commit": "e203077d12048936f078d37d1cf3badd661e1716"
+            "branch": "dev",
+            "alias": "6.1.x-dev",
+            "commit": "cd5ce90245d2a203f580d0e1f1d799101a3c4d00"
         },
         "router": {
-            "branch": "refactor/unified-application-build-2026-11-27",
-            "alias": "4.0.x-dev",
-            "commit": "f301881758eecfb848af50324064d6efc5016f99"
+            "branch": "dev",
+            "alias": "4.1.x-dev",
+            "commit": "4ec0ff1ee4d086a36578e35f39500d4e1447c87d"
         },
         "middleware-factory": {
-            "branch": "refactor/middleware-factory-audit",
-            "alias": "3.0.x-dev",
-            "commit": "26ceaa1c615f491023842c6cb8ebc41c8f60988e"
+            "branch": "dev",
+            "alias": "3.1.x-dev",
+            "commit": "92d5741731159cc7eea9e063050a6ff5e22c7edc"
         },
         "http": {
-            "branch": "refactor/http-primitives-v2",
-            "alias": "2.0.x-dev",
-            "commit": "a1a4bf0b2885dbc6953a7569d48a8a4ca7f65532"
+            "branch": "dev",
+            "alias": "2.2.x-dev",
+            "commit": "d4706875396bdea2462aa4efa1a458c0ec1a3f89"
         },
         "http-responder": {
-            "branch": "compat/mimetype-detector-v3",
-            "alias": "2.1.x-dev",
-            "commit": "cea7ffc0c7ed096c2085281e6f6ff475e58713f2"
+            "branch": "dev",
+            "alias": "3.1.x-dev",
+            "commit": "a71da4997cf96dbf3adf95ec9aad4e4cc3332c49"
         }
     },
     "releases": {
-        "componenta/mimetype-detector": "^2.0",
-        "componenta/pipeline": "^1.1.1"
+        "componenta/mimetype-detector": "^3.1",
+        "componenta/pipeline": "^1.1.3"
     }
 }
