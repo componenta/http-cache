@@ -6,7 +6,7 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: componenta/di
-        ref: a01d28d27a9392587525c64a3cf4625546dcb629
+        ref: c18ae1dc4800c6a7e151982021aa768682820d7d
         path: .development-dependencies/di
         persist-credentials: false
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

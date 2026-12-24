@@ -3,7 +3,7 @@
         "di": {
             "branch": "dev",
             "alias": "6.1.x-dev",
-            "commit": "a01d28d27a9392587525c64a3cf4625546dcb629"
+            "commit": "c18ae1dc4800c6a7e151982021aa768682820d7d"
         },
         "router": {
             "branch": "dev",
