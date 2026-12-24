@@ -8,7 +8,7 @@
         "router": {
             "branch": "dev",
             "alias": "4.1.x-dev",
-            "commit": "979dc6d97da01a694e5920d26db688eb1047db2a"
+            "commit": "f685612ad8dcc994ffd3b59e730f3f10198b987f"
         },
         "middleware-factory": {
             "branch": "dev",
